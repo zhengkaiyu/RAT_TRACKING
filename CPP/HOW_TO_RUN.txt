@@ -1,0 +1,12 @@
+RAT_TRACKING - open field tracking and analysis
+
+Start RAT_TRACKING.exe. Nothing needs installing; keep the files of this folder together.
+
+If Windows reports that MSVCP140.dll or VCRUNTIME140.dll is missing, run
+vc_redist.x64.exe from this folder once (the Microsoft Visual C++ runtime), then start again.
+
+rattrack.exe is the same tracker for the command line: run "rattrack" for its options.
+MANUAL.html is the user manual (also Help - User manual, or F1, in the program).
+configs\default.json holds the default settings; QUICKSTART.txt the first steps.
+
+Packaged 15/11/2026 15:16:38.36 from the Release build.

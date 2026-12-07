@@ -1,0 +1,66 @@
+RAT_TRACKING - stand-alone C++/Qt/OpenCV open field tracking and analysis
+=========================================================================
+
+This folder is the complete source of the C++ port (library, Qt desktop
+application "RAT_TRACKING", command line tool "rattrack", tests).
+Full documentation: README.md (build instructions for Windows, macOS and
+Linux, GUI workflow, plot controls, algorithms, output formats, parameters).
+screenshot.png shows the application after processing a synthetic recording;
+screenshot_skeleton_frames.png shows the skeleton overlay (spine nodes, lateral
+points, tail polyline) on walking, head-turned, rearing and grooming frames.
+
+Windows: build.bat
+------------------
+Needed once:
+1. Visual Studio 2026 (Community) with the workload "Desktop development with
+   C++", plus Git for Windows.
+2. Qt 6 from the Qt online installer, MSVC 2022 64-bit kit. build.bat expects
+   C:\Qt\6.11.1\msvc2022_64.
+3. vcpkg (PowerShell):
+     git clone https://github.com/microsoft/vcpkg C:\vcpkg
+     C:\vcpkg\bootstrap-vcpkg.bat
+   OpenCV and FFmpeg are not installed by hand: vcpkg.json in this folder
+   lists them and the first build compiles them (10-30 minutes, once).
+If Visual Studio, Qt or vcpkg are somewhere else, change the lines under
+"Toolchain locations" at the top of build.bat.
+
+Then, in this folder:
+     build.bat              configure, build, run the tests
+     build.bat run          start build\Release\RAT_TRACKING.exe
+     package.bat            zip the program for another PC:
+                            output\RAT_TRACKING_<yyyymmdd>.zip
+After a change to the source, "build.bat compile" builds without the tests.
+The logs are in output\ ; output\summary.txt has one line per step and reads
+"configure rc=0, build rc=0, deploy rc=0, ctest rc=0" when all went well.
+README.md lists the other build.bat commands.
+
+(scripts\build_windows.ps1 is the earlier route for Visual Studio 2022. It is
+not kept up to date; use build.bat.)
+
+macOS:   brew install cmake ninja opencv qt ffmpeg pkg-config   then   scripts/build_linux_macos.sh
+Linux:   sudo apt install build-essential cmake ninja-build libopencv-dev qt6-base-dev pkg-config libavformat-dev libavcodec-dev libswscale-dev
+         then scripts/build_linux_macos.sh
+
+prebuilt-linux-x86_64/ (zip only) contains binaries built on Ubuntu 24.04
+(OpenCV 4.6, Qt 6.4); they run on a similar Linux with those libraries
+installed and are only a convenience.
+
+First test without real data
+----------------------------
+  rattrack synth demo.mp4 --duration 30        (synthetic recording + truth CSV)
+  RAT_TRACKING demo.mp4                        (then Auto Initialise, Auto Contrast, Process Video)
+
+With your recordings
+--------------------
+The user manual is MANUAL.html in this folder (in the program: Help - User
+manual, or F1). It covers tracking a recording, batch processing, analysis,
+comparing subjects and groups, and exporting.
+
+In short: Video tab: Load Video -> set the floor size -> Auto Initialise
+(check the blue floor outline; otherwise Manual Initialise and click the 4
+corners) -> Process Video.  "Objects & analysis" tab: click the object, click
+an analysis; the plots appear in the right-hand column.  Save the object.
+
+Track files: Save writes name.rttrack, a compact file (about 13 MB for ten
+minutes). The older, seven times larger name_track.json files still load, and
+"Save as..." or "rattrack convert name_track.json" rewrites one as .rttrack.

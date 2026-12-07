@@ -1,0 +1,89 @@
+{
+  "config": {
+    "arena": {
+      "floor_width_m": 0.75,
+      "floor_height_m": 0.75,
+      "corners_px": [],
+      "init_frames": 0,
+      "floor_rgb_weights": [0.2989, 0.0, -0.1140],
+      "floor_samples": 16
+    },
+    "animal": {
+      "mass_g": 200.0,
+      "max_speed": 3.0,
+      "max_length_m": 0.15,
+      "max_width_m": 0.075,
+      "tail_width_m": 0.012,
+      "contrast": "bright"
+    },
+    "segmentation": {
+      "mode": "adaptive",
+      "rgb_weights": [0.2989, 0.5870, 0.1140],
+      "legacy_threshold_factor": 0.37,
+      "min_contrast": 25.0,
+      "tail_min_contrast": 8.0,
+      "bg_learning_rate": 0.005,
+      "background_samples": 64,
+      "morph_kernel_m": 0.01,
+      "min_area_fraction": 0.1,
+      "max_area_fraction": 1.5,
+      "gating_distance_m": 0.25
+    },
+    "pose": {
+      "skeleton": 1,
+      "prune_m": 0.012,
+      "head_fraction": 0.12,
+      "shoulder_fraction": 0.30,
+      "hip_fraction": 0.78,
+      "tail_nodes": 6
+    },
+    "kinematics": {
+      "method": "savitzky_golay",
+      "smoothing_window_s": 0.05,
+      "savgol_half_width": 3,
+      "running_speed_min": 0.05,
+      "running_speed_max": 3.0,
+      "distance_deadband_m": 0.005
+    },
+    "posture": {
+      "stationary_speed": 0.03,
+      "rearing_area_ratio": 0.70,
+      "rearing_max_elongation": 1.7,
+      "stretch_elongation_ratio": 1.25,
+      "crouch_elongation_ratio": 0.85,
+      "grooming_jitter": 0.08,
+      "grooming_bend_deg": 25.0,
+      "stretch_max_bend_deg": 12.0,
+      "jitter_window_s": 0.4,
+      "freezing_min_s": 1.0,
+      "freezing_jitter": 0.04,
+      "min_bout_s": 0.25,
+      "baseline_window_s": 30.0
+    },
+    "analysis": {
+      "location_edges": [0.0, 0.23, 0.37, 0.6],
+      "thigmotaxis_band_m": 0.10,
+      "rearing_wall_nose_m": 0.015,
+      "grid_bins": 10,
+      "angular_bins": 36,
+      "area_hist_bins": 100,
+      "area_hist_min": 0.001,
+      "area_hist_max": 0.01,
+      "projection_duration_s": 600.0,
+      "clean_frame_multiple": 5.0,
+      "gait_min_speed": 0.08,
+      "gait_min_bout_s": 1.2,
+      "gait_min_walking_s": 20.0,
+      "straight_max_turn_deg_s": 45.0,
+      "stop_speed": 0.04,
+      "stop_min_s": 1.0,
+      "home_base_radius_m": 0.10,
+      "scan_min_deg": 30.0,
+      "scan_smooth_s": 0.3
+    },
+    "performance": {
+      "threads": 0,
+      "warmup_s": 3.0
+    }
+  }
+}
