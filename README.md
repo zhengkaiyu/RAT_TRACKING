@@ -1,5 +1,5 @@
 # RAT_TRACKING
-Rat open field test video analysis (Use the new CPP version)
+Rat open field test video analysis (Use the new CPP version, download only files under CPP subfolder)
 
 Automatically track and analyse rodent animal in open field test arena.
 
