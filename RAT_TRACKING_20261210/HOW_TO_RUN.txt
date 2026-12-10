@@ -9,4 +9,4 @@ rattrack.exe is the same tracker for the command line: run "rattrack" for its op
 MANUAL.html is the user manual (also Help - User manual, or F1, in the program).
 configs\default.json holds the default settings; QUICKSTART.txt the first steps.
 
-Packaged 15/11/2026 15:16:38.36 from the Release build.
+Packaged 10/12/2026 11:19:45.83 from the Release build.

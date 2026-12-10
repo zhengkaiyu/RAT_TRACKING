@@ -77,14 +77,17 @@ unzip it and start `RAT_TRACKING.exe`.
 
 **Version, contact and icon of a release**
 
-* The version number is set once, in `CMakeLists.txt` (`project(rattrack VERSION 2.1.0 ...)`;
+* The version number is set once, in `CMakeLists.txt` (`project(rattrack VERSION 2.2.0 ...)`;
   keep `version-string` in `vcpkg.json` the same). It appears in **Help > About**, in
   `rattrack --version` and, on Windows, in the details of `RAT_TRACKING.exe`. Run
   `build.bat` (not `build.bat compile`) after changing it, so that CMake configures again.
   Every track file records the version that tracked it, and `_summary.json` repeats it:
   raise the version whenever a change alters what the tracking or an analysis gives, so
   that every result can be traced to the program that made it (2.1.0: behaviour analyses,
-  parameters shown per object, version and time of tracking recorded).
+  parameters shown per object, version and time of tracking recorded; 2.2.0: anisotropic
+  homography pose/skeleton metrics, Viterbi head/tail disambiguation and timeline flip,
+  polarity-agnostic light-floor detection, video-free offline `.rttrack` recalculation,
+  built-in parametric and non-parametric group statistics, and tidy CSV export).
 * The contact name and address shown in **Help > About** are in `gui/AppInfo.hpp`.
 * The program icon is drawn in `gui/icons/app_icon.svg` (40 px and larger) and
   `app_icon_small.svg` (up to 32 px). From them come the PNG files in `gui/icons`, built
@@ -198,10 +201,16 @@ widths; the program starts with the widths it was closed with.
    while walking straight, *Home base and excursions*, *Head scanning* while
    still, and *Posture sequence* (which posture follows which); see *How it
    works* below.
-11. The program makes no statistical tests. The values in the text panel are tab
-   separated and paste into a spreadsheet or a statistics program; **File >
-   Export report of the plots** writes the explanation, the values and all
-   plots on screen into one HTML file.
+11. **Built-in group statistics and tidy export.** Comparing two groups reports
+   Welch's *t*-test (with Hedges' *g*) and exact/tie-corrected Mann-Whitney *U*
+   (or paired *t*-test + Cohen's *d_z* and Wilcoxon signed-rank when *Subjects
+   paired by position* is chosen); comparing 3+ groups reports one-way ANOVA
+   ($\eta^2$), Kruskal-Wallis, and Holm-Bonferroni pairwise post-hocs, plus
+   per-bin *p*-values on time-course tables. **Export tidy CSV...** (**File >
+   Export tidy dataset (CSV, Prism / R / Python)...**) exports one long-format
+   CSV across all subjects, groups, time bins, and measures; **File > Export
+   report of the plots** writes the explanation, the values and all plots on
+   screen into one HTML file.
 
 **Looking at a recording**
 
@@ -213,9 +222,13 @@ widths; the program starts with the widths it was closed with.
     distance, head turn ...); **Overlay** puts both in one plot, **Link time**
     keeps their time axes together. Click a timeline to move the video there;
     drag on it to select a time range.
-14. **Corrections.** With a time range selected: **Set posture** relabels it
-    (**Undo** takes that back); the analysis *Delete frames (edit)* removes it.
-    Changed objects are marked `*` until saved.
+14. **Corrections.** With a time range selected: **Set posture** relabels it, and
+    **Flip head / tail** swaps head and tail by 180° over the selected range (or
+    on the current frame when no range is selected); **Process > Auto-fix head /
+    tail flips (Viterbi)** repairs 180° inversions automatically across the
+    recording (**Undo** reverts both posture and head/tail edits). The analysis
+    *Delete frames (edit)* removes a selected range. Changed objects are marked
+    `*` until saved.
 15. **Linked selection.** Hold Ctrl and drag over the points of a plot that has
     one point per frame (the centroid track, the scatter plots): those frames
     are shaded on the timelines and marked in every other plot, and the message
@@ -237,15 +250,17 @@ widths; the program starts with the widths it was closed with.
     *Advanced parameters...* holds the rest in three columns: segmentation
     (its method, thresholds, tail width), image and floor detection (the RGB
     to grey weights, the floor contrast weights), posture, kinematics (its
-    method, max speed), analysis, and, in one cell, the thresholds of the
-    stepping rhythm, stops, home base and head scans over processing speed.
-    Analysis settings are stored with each track when it is tracked; after a
-    change (OK, or Load config) the program asks whether to apply the changed
-    ones to the objects loaded. *Load/Save config* stores
-    them as JSON (the same
-    file the CLI takes with `--config`). **Process > Check the posture
-    labels...** scores the posture labels against your own judgement of short
-    clips.
+    method, max speed) stacked over pose and skeleton, analysis, and, in one
+    cell, the thresholds of the stepping rhythm, stops, home base and head scans
+    over processing speed.
+    All parameters are stored with each track when it is tracked; after changing
+    offline-recalculable settings (kinematics, pose/skeleton, posture, mass, or
+    analysis) in *Advanced parameters* or *Load config* — or via **Recalculate
+    tracks** — the program can recalculate poses, postures, kinematics and
+    summaries directly from the loaded `.rttrack` files without needing the
+    source videos. *Load/Save config* stores them as JSON (the same file the CLI
+    takes with `--config`). **Process > Check the posture labels...** scores the
+    posture labels against your own judgement of short clips.
 
 **Plot controls** (also under *Help > Mouse and touch controls*):
 
